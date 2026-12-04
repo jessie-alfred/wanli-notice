@@ -120,6 +120,10 @@
     margin-top: 40px;
   }
 
+  .signup-section {
+    margin-bottom: 40px;
+  }
+
   .pinned-banner {
     position: sticky;
     top: env(safe-area-inset-top, 0px);
@@ -432,12 +436,43 @@
     <header class="masthead">
       <div class="masthead-top">
         <h1 class="org-name">真耶穌教會萬里教會</h1>
-        <span class="updated">最後更新　2026.12.04 13:28</span>
+        <span class="updated">最後更新　2026.12.04 13:32</span>
       </div>
       <p class="tagline">教會最新活動與近期事項公告。</p>
     </header>
 
     <main>
+
+      <section class="signup-section">
+      <p class="section-title">報名與招生</p>
+      <div class="signup-list">
+        <article class="notice signup" data-until="2027-01-08">
+          <div class="notice-date">01.08<span class="year">報名截止</span></div>
+          <div class="notice-body">
+            <h3><span class="tag">招生</span>神學訓練班社會組 116 年 2 月招生簡章</h3>
+            <ul class="itinerary">
+              <li><span class="time">一、上課日期</span><span>116 年 2 月 15 日（週一）上午 10-12 點報到～19 日（週五）午餐後結束。</span></li>
+              <li><span class="time">二、授課課程</span><span>監獄書信–黃志傑傳道。</span></li>
+              <li><span class="time">三、上課地點</span><span>臺灣總會。</span></li>
+              <li><span class="time">四、報名資格</span><span>1.本會信徒、受洗兩年以上、男女兼收。<br>2.品行端正、身心健康、生活自理。<br>3.年齡：20 至 60 歲(60~65 歲為後補，若超過報名人數將遞減)。</span></li>
+            </ul>
+          </div>
+        </article>
+        <article class="notice signup" data-until="2027-01-31">
+          <div class="notice-date">01.31<span class="year">報名截止</span></div>
+          <div class="notice-body">
+            <h3><span class="tag">活動</span>2027 上半年「福音訓練研習會」</h3>
+            <ul class="itinerary">
+              <li><span class="time">時間</span><span>116/2/21(日)上午8時20分至12時30分</span></li>
+              <li><span class="time">地點</span><span>桃園教會</span></li>
+              <li><span class="time">對象</span><span>福音組人員</span></li>
+              <li><span class="time">報名期限</span><span>至1/31止</span></li>
+            </ul>
+          </div>
+        </article>
+      </div>
+      </section>
+
 
       <section class="month" data-month="2026-11">
       <p class="section-title">十一月份活動公告</p>
@@ -507,30 +542,6 @@
       <section class="month" data-month="2026-12">
       <p class="section-title">十二月份活動公告</p>
       <ul class="notice-list">
-        <li class="notice">
-          <div class="notice-date" data-date="2026-12-05">12.05<span class="year sabbath">安息日</span></div>
-          <div class="notice-body">
-            <h3><span class="tag">招生</span>神學訓練班社會組 116 年 2 月招生簡章</h3>
-            <ul class="itinerary">
-              <li><span class="time">一、上課日期</span><span>116 年 2 月 15 日（週一）上午 10-12 點報到～19 日（週五）午餐後結束。</span></li>
-              <li><span class="time">二、授課課程</span><span>監獄書信–黃志傑傳道。</span></li>
-              <li><span class="time">三、上課地點</span><span>臺灣總會。</span></li>
-              <li><span class="time">四、報名資格</span><span>1.本會信徒、受洗兩年以上、男女兼收。<br>2.品行端正、身心健康、生活自理。<br>3.年齡：20 至 60 歲(60~65 歲為後補，若超過報名人數將遞減)。</span></li>
-            </ul>
-          </div>
-        </li>
-        <li class="notice">
-          <div class="notice-date" data-date="2026-12-05">12.05<span class="year sabbath">安息日</span></div>
-          <div class="notice-body">
-            <h3><span class="tag">活動</span>2027 上半年「福音訓練研習會」</h3>
-            <ul class="itinerary">
-              <li><span class="time">時間</span><span>116/2/21(日)上午8時20分至12時30分</span></li>
-              <li><span class="time">地點</span><span>桃園教會</span></li>
-              <li><span class="time">對象</span><span>福音組人員</span></li>
-              <li><span class="time">報名期限</span><span>至1/31止</span></li>
-            </ul>
-          </div>
-        </li>
         <li class="notice">
           <div class="notice-date" data-date="2026-12-12">12.12<span class="year sabbath">安息日</span></div>
           <div class="notice-body">
@@ -621,6 +632,11 @@
         // 該月「下個月」的最後一天
         var hideFrom = new Date(y, m + 1, 0);
         if (todayISO >= toISO(hideFrom)) sec.hidden = true;
+      });
+
+      // 報名型公告：截止日過後變灰
+      document.querySelectorAll('.signup[data-until]').forEach(function (el) {
+        if (todayISO > el.getAttribute('data-until')) el.classList.add('is-past');
       });
 
       var nearestUpcoming = null;
